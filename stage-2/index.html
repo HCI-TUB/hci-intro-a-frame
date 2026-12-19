@@ -60,7 +60,7 @@
         position="0 1.5 -1.6"
         width="6"
         height="3"
-        color="#e8e1d5"
+        color="#FFFFFF"
       ></a-plane>
       <a-box
         id="counter"
@@ -108,30 +108,63 @@
       ></a-box>
 
 
+      <a-entity id="fridge" position="-2 0 -1.2">
       <a-box
-        id="fridge"
-        position="-2 0.45 -1.2"
+        position="0 0.9 0"
         width="0.9"
-        height="2.7"
+        height="2.2"
         depth="0.33"
         color="#FFFFFF"
+        ></a-box>
+
+        // Tür
+      <a-box 
+        position="0 0.8 0.185" 
+        width="0.86" 
+        height="1.5" 
+        depth="0.04" 
+        color="#E8EBEF"
       ></a-box>
+
+        // Hänkel
+      <a-box 
+        position="0.35 0.85 0.225" 
+        width="0.03" 
+        height="0.5" 
+        depth="0.03" 
+        color="#9aa3b0"
+      ></a-box>
+
+      // Tiefkühlertür
+      <a-box 
+        position="0 1.78 0.185" 
+        width="0.86" 
+        height="0.4" 
+        depth="0.04" 
+        color="#E8EBEF"
+      ></a-box>
+
+       // Hänkel TK
+      <a-box 
+        position="0.35 1.74 0.225" 
+        width="0.03" 
+        height="0.2" 
+        depth="0.03" 
+        color="#9aa3b0"
+      ></a-box>
+    
+      </a-entity>
 
 
 
       <!-- Debug overlay (?debug=1): the last events, so you can see that they fire. -->
       <a-entity id="event-log" event-log position="-1 2.3 -1.59"></a-entity>
 
-      <!-- KETTLE: pattern "assistant proposes, user confirms".
-           class="interactive" is on an invisible hit box: the ray needs a mesh to hit.
-           hover-highlight = hover feedback, toggle-hint = click shows/hides the hint,
-           kettle-assistant = the Start -> Boiling -> Ready logic. -->
+
       <a-entity
         id="pot"
         position="0 1.2 -0.7"
-        hover-highlight
-        toggle-hint="target: #kettle-hint"
-        kettle-assistant="hint: #kettle-hint; delay: 8000"
+
       >
         <!-- invisible hit box: the thing the ray can hit -->
         <a-box
@@ -162,198 +195,35 @@
         ></a-torus>
         
 
-        <!-- The hint is a child of the kettle: its position is LOCAL (0.55 m above the kettle).
-             visible="false": hidden until clicked. Buttons are big enough for a controller ray. -->
-        <a-entity
-          id="kettle-hint"
-          visible="false"
-          face-camera
-          position="0 0.55 0"
-          hint-card="title: Kettle; text: Boil water for tea?; accent: #ffb347; width: 0.5; height: 0.26"
-        >
-          <a-entity
-            id="kettle-close"
-            hint-button="label: X; event: hint-close; width: 0.07; height: 0.07"
-            position="0.2 0.08 0.01"
-          ></a-entity>
-          <a-entity
-            id="kettle-start"
-            hint-button="label: Start; event: kettle-start; width: 0.22"
-            position="0.1 -0.08 0.01"
-          ></a-entity>
-        </a-entity>
+        
       </a-entity>
 
-      <!-- MUG: deliberately NOT interactive. Making it interactive is a change card. -->
-            <a-entity
-        id="mug"
-        position="-0.9 0.5 -1.2"
-        hover-highlight
-        toggle-hint="target: #mug-hint"
-      >
-        <!-- invisible hit box: the thing the ray can hit -->
-        <a-box
-          class="interactive"
-          width="0.14"
-          height="0.12"
-          depth="0.1"
-          position="0.01 0.06 0"
-          material="opacity: 0; transparent: true; depthWrite: false"
-        ></a-box>
+      
+      
 
-        <a-cylinder radius="0.04" height="0.09" position="0 0.045 0" color="#d9694f"></a-cylinder>
-        <a-torus
-          radius="0.025"
-          radius-tubular="0.008"
-          position="0.046 0.05 0"
-          color="#d9694f"
-        ></a-torus>
+      // Wandregal
+      <a-box position="0.95 1.6 -1.58" width="0.8" height="0.08" depth="0.3" color="#8d6a43"></a-box>
 
-        <a-entity
-          id="mug-hint"
-          visible="false"
-          face-camera
-          position="0 0.3 0"
-          hint-card="title: Mug; text: Still warm, enjoy your tea; accent: #d9694f; width: 0.5; height: 0.26"
-        >
-          <a-entity
-            id="mug-close"
-            hint-button="label: X; event: hint-close; width: 0.07; height: 0.07"
-            position="0.2 0.08 0.01"
-          ></a-entity>
-        </a-entity>
+
+      </a-entity>
+      <a-entity data-item="tomatoes" position="-0.55 1.05 -1">
+        <a-sphere radius="0.05" position="0 0.05 0" color="#c8402f"></a-sphere>
+        <a-sphere radius="0.05" position="0.09 0.05 0.02" color="#c8402f"></a-sphere>
       </a-entity>
 
-      <!-- RECIPE CARD: pattern "step through content". -->
-      <a-entity
-        id="recipe"
-        position="-0.9 0.9 -1.2"
-        hover-highlight
-        toggle-hint="target: #recipe-hint"
-        recipe-steps="hint: #recipe-hint; steps: Boil 300 ml of water, Put a tea bag in the mug, Pour on the water and wait 3 min, Remove the bag and enjoy"
-      >
-        <!-- invisible hit box: the thing the ray can hit -->
-        <a-box
-          class="interactive"
-          width="0.26"
-          height="0.22"
-          depth="0.1"
-          position="0 0.1 0"
-          material="opacity: 0; transparent: true; depthWrite: false"
-        ></a-box>
-        <a-box
-          width="0.04"
-          height="0.05"
-          depth="0.04"
-          position="0 0.025 -0.02"
-          color="#6b5a45"
-        ></a-box>
-        <a-box
-          width="0.22"
-          height="0.15"
-          depth="0.01"
-          position="0 0.085 0"
-          rotation="-15 0 0"
-          color="#f6f1e4"
-        >
-          <a-box
-            width="0.16"
-            height="0.01"
-            depth="0.002"
-            position="0 0.04 0.006"
-            color="#b9b19e"
-          ></a-box>
-          <a-box
-            width="0.16"
-            height="0.01"
-            depth="0.002"
-            position="0 0.01 0.006"
-            color="#b9b19e"
-          ></a-box>
-          <a-box
-            width="0.1"
-            height="0.01"
-            depth="0.002"
-            position="-0.03 -0.02 0.006"
-            color="#b9b19e"
-          ></a-box>
-        </a-box>
-        <a-entity
-          id="recipe-hint"
-          visible="false"
-          face-camera
-          position="0 0.4 0"
-          hint-card="title: Step 1; text: ...; accent: #4da3ff; width: 0.5; height: 0.26"
-        >
-          <a-entity
-            id="recipe-close"
-            hint-button="label: X; event: hint-close; width: 0.07; height: 0.07"
-            position="0.2 0.08 0.01"
-          ></a-entity>
-          <a-entity
-            id="recipe-next"
-            hint-button="label: Next; event: recipe-next; width: 0.22"
-            position="0.1 -0.08 0.01"
-          ></a-entity>
-        </a-entity>
+      <a-entity data-item="salz" position="0.75 1.6 -1.5">
+        <a-cylinder radius="0.055" height="0.15" position="0 0.075 0" color="#f2f2f2"></a-cylinder>
+        <a-cylinder radius="0.058" height="0.03" position="0 0.165 0" color="#9aa3b0"></a-cylinder>
       </a-entity>
 
-      <!-- PLANT: pattern "show / dismiss" - the simplest one. Copy this for your own objects. -->
-      <a-entity
-        id="plant"
-        position="-0.9 1.2 -1.2"
-        hover-highlight ="color: #ff3366; scale: 1.3"
-        toggle-hint="target: #plant-hint; autoDismiss: 5000"
-      >
-        <!-- invisible hit box: the thing the ray can hit -->
-        <a-box
-          class="interactive"
-          width="0.18"
-          height="0.4"
-          depth="0.18"
-          position="0 0.2 0"
-          material="opacity: 0; transparent: true; depthWrite: false"
-        ></a-box>
-        <a-cylinder radius="0.06" height="0.1" position="0 0.05" color="#b4673f"></a-cylinder>
-        <a-cone
-          radius-bottom="0.03"
-          radius-top="0"
-          height="0.22"
-          position="0 0.21 0"
-          color="#4f9d63"
-        ></a-cone>
-        <a-cone
-          radius-bottom="0.025"
-          radius-top="0"
-          height="0.18"
-          position="0.05 0.19 0"
-          rotation="0 0 -30"
-          color="#5fb374"
-        ></a-cone>
-        <a-cone
-          radius-bottom="0.025"
-          radius-top="0"
-          height="0.18"
-          position="-0.05 0.19 0"
-          rotation="0 0 30"
-          color="#5fb374"
-        ></a-cone>
-        <a-sphere radius="0.045" position="0 0.3 0" color="#6cc283"></a-sphere>
 
-        <a-entity
-          id="plant-hint"
-          visible="false"
-          face-camera
-          position="0 0.55 0"
-          hint-card="title: Plant; text: Water me in 2 days; accent: #5fd38d; width: 0.5; height: 0.26"
-        >
-          <a-entity
-            id="plant-close"
-            hint-button="label: X; event: hint-close; width: 0.07; height: 0.07"
-            position="0.2 0.08 0.01"
-          ></a-entity>
-        </a-entity>
+      <a-entity data-item="oregano" position="0.9 1.6 -1.5">
+        <a-cylinder radius="0.055" height="0.15" position="0 0.075 0" color="#5b8c4a"></a-cylinder>
+        <a-cylinder radius="0.058" height="0.03" position="0 0.165 0" color="#e8c547"></a-cylinder>
       </a-entity>
+
+
+      
     </a-scene>
   </body>
 </html>
